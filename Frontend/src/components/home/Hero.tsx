@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FC } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, Menu, Sparkles, X } from "lucide-react";
 import type { RootState } from "../../app/store";
 import { gsap, useGSAP } from "../../lib/gsap";
 import SplitType from "split-type";
