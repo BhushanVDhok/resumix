@@ -1,11 +1,70 @@
 import type { FC } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { productFeatures } from "../../lib/site";
 import { useSectionReveal } from "../../hooks/useSectionReveal";
+import { gsap, useGSAP } from "../../lib/gsap";
 
 const Features: FC = () => {
   const sectionRef = useSectionReveal<HTMLElement>();
+  const cardsRef = useRef<HTMLAnchorElement[]>([]);
+
+  useGSAP(
+    () => {
+      if (cardsRef.current.length === 0) return;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduceMotion) {
+        gsap.set(cardsRef.current, {
+          clearProps: "all",
+          opacity: 1,
+          y: 0,
+        });
+        return;
+      }
+
+      // Stagger animation for cards
+      gsap.from(cardsRef.current, {
+        opacity: 0,
+        y: 30,
+        stagger: 0.1,
+        duration: 0.8,
+        delay: 0.2,
+        ease: "power3.out",
+      });
+
+      // Hover animation setup
+      cardsRef.current.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            y: -8,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
+        });
+
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            y: 0,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
+        });
+      });
+
+      return () => {
+        cardsRef.current.forEach((card) => {
+          card.removeEventListener("mouseenter", () => {});
+          card.removeEventListener("mouseleave", () => {});
+        });
+      };
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section
@@ -38,18 +97,19 @@ const Features: FC = () => {
         </Link>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         {productFeatures.map((feature, index) => {
           const Icon = feature.icon;
 
           return (
             <Link
               key={feature.id}
+              ref={(el) => {
+                if (el) cardsRef.current[index] = el;
+              }}
               to={feature.path}
               data-reveal
-              className={`group relative overflow-hidden rounded-[30px] border border-white/75 bg-white/80 p-6 shadow-[0_24px_80px_-52px_rgba(15,23,42,0.5)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_36px_90px_-50px_rgba(15,23,42,0.6)] ${
-                index === 0 ? "lg:col-span-2" : ""
-              }`}
+              className="group relative overflow-hidden rounded-[30px] border border-white/75 bg-white/80 p-6 shadow-[0_24px_80px_-52px_rgba(15,23,42,0.5)] backdrop-blur transition duration-300 hover:shadow-[0_36px_90px_-50px_rgba(15,23,42,0.6)]"
             >
               <div
                 className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${feature.accent}`}

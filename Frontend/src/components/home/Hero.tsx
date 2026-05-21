@@ -6,13 +6,13 @@ import type { RootState } from "../../app/store";
 import { gsap, useGSAP } from "../../lib/gsap";
 import SplitType from "split-type";
 import ResumixWordmark from "../brand/ResumixWordmark";
+import ResumePreviewMockup from "../ResumePreviewMockup";
 
 const Hero: FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const [menuOpen, setMenuOpen] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const headlineRef = useRef<HTMLHeadingElement | null>(null);
-  const cardRef = useRef<HTMLDivElement | null>(null);
   const orbRefs = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
@@ -29,7 +29,7 @@ const Hero: FC = () => {
       const split = new SplitType(headlineRef.current, { types: "words" });
 
       if (reduceMotion) {
-        gsap.set([split.words, "[data-hero-copy]", cardRef.current], {
+        gsap.set([split.words, "[data-hero-copy]"], {
           clearProps: "all",
           opacity: 1,
           y: 0,
@@ -53,17 +53,6 @@ const Hero: FC = () => {
         delay: 0.16,
         ease: "power3.out",
       });
-
-      if (cardRef.current) {
-        gsap.from(cardRef.current, {
-          opacity: 0,
-          y: 34,
-          scale: 0.97,
-          duration: 1.05,
-          delay: 0.2,
-          ease: "power3.out",
-        });
-      }
 
       orbRefs.current.forEach((orb, index) => {
         gsap.to(orb, {
@@ -259,60 +248,8 @@ const Hero: FC = () => {
             </div>
           </div>
 
-          <div ref={cardRef} className="relative">
-            <div className="absolute -inset-4 rounded-[34px] bg-[linear-gradient(135deg,rgba(34,211,238,0.22),rgba(59,130,246,0.12),rgba(15,23,42,0.08))] blur-2xl" />
-            <div className="relative overflow-hidden rounded-[34px] border border-white/80 bg-slate-950 p-4 shadow-[0_40px_120px_-52px_rgba(15,23,42,0.9)]">
-              <div className="rounded-[26px] border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.96),rgba(15,23,42,0.9))] p-5 text-white">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.24em] text-cyan-300/80">
-                      Resumix Workspace includes:
-                    </p>
-                    <p className="mt-2 text-xl font-semibold tracking-[-0.04em]">
-                      One calm workspace for the messy parts of job search
-                    </p>
-                  </div>
-
-                </div>
-
-                <div className="mt-5 grid gap-4">
-                  {[
-                    {
-                      title: "Resume Creator",
-                      body: "Switch templates, edit in real time, and keep preview quality high while content changes.",
-                    },
-                    {
-                      title: "ATS Score Analyzer",
-                      body: "Turn a job description into score breakdowns, keyword gaps, and section-level feedback that is easier to act on.",
-                    },
-                    {
-                      title: "Skill Gap Analyzer",
-                      body: "Compare your current profile with a target role, see what is already covered, and get project ideas plus practical learning recommendations.",
-                    },
-                    
-                    {
-                      title: "Interview Preparation",
-                      body: "Generate role-aware prompts and iterate on answers with AI feedback presented like a guided conversation.",
-                    },
-                  ].map((item, index) => (
-                    <div
-                      key={item.title}
-                      className={`rounded-[24px] border border-white/10 px-4 py-4 ${
-                        index === 0
-                          ? "bg-white/10"
-                          : "bg-[linear-gradient(180deg,rgba(30,41,59,0.8),rgba(15,23,42,0.55))]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="text-sm font-semibold">{item.title}</p>
-                        <CheckCircle2 className="size-4 text-cyan-300" />
-                      </div>
-                      <p className="mt-2 text-sm leading-6 text-slate-300">{item.body}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <div className="relative">
+            <ResumePreviewMockup />
           </div>
         </div>
       </div>
