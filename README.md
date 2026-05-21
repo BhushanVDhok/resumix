@@ -11,6 +11,8 @@
 Resumix is a full-stack career workflow platform for building resumes, measuring ATS fit, identifying skill gaps, and preparing for interviews in one connected product.
 
 It is designed to feel like a focused SaaS tool rather than a collection of disconnected utilities: create or upload a resume, refine it visually, analyze it against a role, and continue directly into skill planning or interview practice.
+## Live Demo
+[View Resumix Live](https://resumix-pl9f0s9a5-bhushan-vikas-dhoks-projects.vercel.app/)
 
 ## Features
 
