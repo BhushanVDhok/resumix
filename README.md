@@ -80,14 +80,9 @@ It is designed to feel like a focused SaaS tool rather than a collection of disc
 ### Frontend
 
 - React 19
-- TypeScript
 - Vite
 - Tailwind CSS 4
-- Redux Toolkit
-- React Router
 - GSAP
-- SplitType
-- React Hot Toast
 - React PDF
 - Docx Preview
 
@@ -95,49 +90,10 @@ It is designed to feel like a focused SaaS tool rather than a collection of disc
 
 - Node.js
 - Express 5
-- TypeScript
 - MongoDB
 - Mongoose
 - JWT
-- Passport
-- Passport Google OAuth 2.0
-- Multer
 - Gemini LLM API
-
-## Project Structure
-
-```text
-Resumix/
-├── Backend/
-│   ├── configs/
-│   ├── controllers/
-│   ├── middlewares/
-│   ├── models/
-│   ├── routes/
-│   ├── services/
-│   ├── package.json
-│   ├── server.ts
-│   └── tsconfig.json
-├── Frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── app/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── configs/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── lib/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
-│   ├── package.json
-│   └── vite.config.ts
-├── render.yaml
-└── README.md
-```
 
 ## Getting Started
 
@@ -221,14 +177,12 @@ Default local URLs:
 ### Frontend
 
 - npm run dev — start the Vite dev server
-- npm run build — run TypeScript build + Vite production build
 - npm run lint — run ESLint
 - npm run preview — preview the production build locally
 
 ### Backend
 
 - npm run dev — run the server in development mode
-- npm run build — compile TypeScript
 - npm start — run the compiled server
 
 ## Usage Guide
